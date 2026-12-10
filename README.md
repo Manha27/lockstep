@@ -82,6 +82,77 @@ python -m lockstep eval tutorials\export_report.yaml
 python -m lockstep screen tutorials\export_report.yaml --open
 ```
 
+## Run it on Linux (Ubuntu)
+
+The following instructions use Ubuntu, Python 3.10+ (Python 3.12 is recommended), and Playwright's Chromium browser.
+
+### 1. Install system prerequisites
+
+```bash
+sudo apt update
+sudo apt install -y git python3 python3-venv python3-pip
+```
+
+### 2. Clone the repository
+
+```bash
+git clone https://github.com/Manha27/lockstep.git
+cd lockstep
+```
+
+### 3. Create and activate a virtual environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Upgrade pip and install the Python dependencies:
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Install Playwright and Chromium
+
+Install the Chromium browser and its Linux system dependencies:
+
+```bash
+python -m playwright install --with-deps chromium
+```
+
+On a headless Linux server, the browser can run without opening a desktop window. The `screen --open` command is intended for environments with a graphical desktop.
+
+### 5. Start the demo app
+
+In the first terminal, from the repository root with the virtual environment activated:
+
+```bash
+python demo_app/app.py
+```
+
+The demo app runs at `http://127.0.0.1:5000`. Keep this terminal running.
+
+### 6. Run LockStep
+
+Open a second terminal, navigate to the repository, and activate the virtual environment:
+
+```bash
+cd lockstep
+source .venv/bin/activate
+python -m lockstep eval tutorials/export_report.yaml
+python -m lockstep screen tutorials/export_report.yaml
+```
+
+Use `python -m lockstep screen tutorials/export_report.yaml --open` to open the review screen automatically when running in a desktop Linux session.
+
+### 7. Run tests
+
+```bash
+python -m pytest -q
+```
+
 Other commands: `baseline` captures the baseline, and `run --mutation move_export` replays once with one change applied. Mutations are applied on the demo server through `POST /__mutate/<name>`, so they survive page navigation.
 
 ## The Video Health screen
